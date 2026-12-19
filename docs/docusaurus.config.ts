@@ -2,6 +2,28 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
+const siteUrl = 'https://haft.kashifkhan.dev';
+const siteDescription = 'Haft is a fast, open-source Spring Boot CLI for Java developers. Scaffold projects, generate CRUD resources, and manage dependencies from your terminal.';
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Haft',
+  url: siteUrl,
+  logo: `${siteUrl}/img/icon-512.png`,
+  description: siteDescription,
+  sameAs: ['https://github.com/KashifKhn/haft', 'https://github.com/KashifKhn'],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Haft',
+  url: siteUrl,
+  description: siteDescription,
+  publisher: {'@type': 'Organization', name: 'Haft', url: siteUrl},
+};
+
 const config: Config = {
   title: 'Haft',
   tagline: 'The Spring Boot CLI that Spring forgot to build',
@@ -11,7 +33,7 @@ const config: Config = {
     v4: true,
   },
 
-  url: 'https://haft.kashifkhan.dev',
+  url: siteUrl,
   baseUrl: '/',
 
   organizationName: 'KashifKhn',
@@ -64,23 +86,74 @@ const config: Config = {
         content: 'GsnVvhnHNdZC3YMYInZxanh97DATIV3-Ooup2YHYcS8',
       },
     },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'theme-color',
+        content: '#1e1b4b',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'apple-touch-icon',
+        sizes: '180x180',
+        href: '/img/apple-touch-icon.png',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'manifest',
+        href: '/site.webmanifest',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://cloud.umami.is',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'dns-prefetch',
+        href: 'https://cloud.umami.is',
+      },
+    },
+    {
+      tagName: 'script',
+      attributes: {
+        type: 'application/ld+json',
+      },
+      innerHTML: JSON.stringify(organizationSchema),
+    },
+    {
+      tagName: 'script',
+      attributes: {
+        type: 'application/ld+json',
+      },
+      innerHTML: JSON.stringify(websiteSchema),
+    },
   ],
 
   themeConfig: {
     image: 'img/haft-social-card.jpg',
     metadata: [
       {name: 'keywords', content: 'haft, spring boot, cli, java, spring, scaffolding, code generator, spring initializr'},
-      {name: 'description', content: 'Haft is a fast Spring Boot CLI for scaffolding projects, generating components, and managing Spring Boot applications from the terminal.'},
-      {name: 'robots', content: 'index, follow'},
-      {property: 'og:title', content: 'Haft - The Spring Boot CLI'},
-      {property: 'og:description', content: 'Haft is a fast Spring Boot CLI for scaffolding projects, generating components, and managing Spring Boot applications from the terminal.'},
+      {name: 'description', content: siteDescription},
+      {name: 'robots', content: 'index, follow, max-image-preview:large'},
+      {property: 'og:site_name', content: 'Haft'},
+      {property: 'og:title', content: 'Haft — The Spring Boot CLI for Java Developers'},
+      {property: 'og:description', content: siteDescription},
       {property: 'og:type', content: 'website'},
-      {property: 'og:url', content: 'https://haft.kashifkhan.dev'},
-      {property: 'og:image', content: 'https://haft.kashifkhan.dev/img/haft-social-card.jpg'},
+      {property: 'og:url', content: siteUrl},
+      {property: 'og:image', content: `${siteUrl}/img/haft-social-card.jpg`},
       {name: 'twitter:card', content: 'summary_large_image'},
-      {name: 'twitter:title', content: 'Haft - The Spring Boot CLI'},
-      {name: 'twitter:description', content: 'Haft is a fast Spring Boot CLI for scaffolding projects, generating components, and managing Spring Boot applications from the terminal.'},
-      {name: 'twitter:image', content: 'https://haft.kashifkhan.dev/img/haft-social-card.jpg'},
+      {name: 'twitter:title', content: 'Haft — The Spring Boot CLI for Java Developers'},
+      {name: 'twitter:description', content: siteDescription},
+      {name: 'twitter:image', content: `${siteUrl}/img/haft-social-card.jpg`},
     ],
     colorMode: {
       defaultMode: 'dark',
@@ -90,9 +163,11 @@ const config: Config = {
     navbar: {
       title: 'Haft',
       logo: {
-        alt: 'Haft Logo',
-        src: 'img/logo-light.png',
-        srcDark: 'img/logo-dark.png',
+        alt: 'Haft logo',
+        src: 'img/logo-light.webp',
+        srcDark: 'img/logo-dark.webp',
+        width: 58,
+        height: 32,
       },
       items: [
         {
@@ -170,6 +245,22 @@ const config: Config = {
             {
               label: 'Contributing',
               href: 'https://github.com/KashifKhn/haft/blob/main/CONTRIBUTING.md',
+            },
+            {
+              label: 'About',
+              to: '/about',
+            },
+            {
+              label: 'Contact',
+              to: '/contact',
+            },
+            {
+              label: 'Privacy',
+              to: '/privacy',
+            },
+            {
+              label: 'Terms',
+              to: '/terms',
             },
           ],
         },

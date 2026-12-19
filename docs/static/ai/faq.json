@@ -1,0 +1,26 @@
+{
+  "name": "Haft FAQ",
+  "url": "https://haft.kashifkhan.dev/",
+  "questions": [
+    {
+      "question": "What is Haft?",
+      "answer": "Haft is an open-source command-line tool for Spring Boot development. It bootstraps new projects with an interactive TUI wizard, generates CRUD resources, and manages dependencies throughout the life of a project."
+    },
+    {
+      "question": "Does Haft work offline?",
+      "answer": "Yes. Haft bundles the Spring Initializr metadata, so the interactive project wizard works without an internet connection after installation. Commands that fetch external data, such as upgrade checks, still need network access."
+    },
+    {
+      "question": "How is Haft different from Spring Initializr?",
+      "answer": "Spring Initializr creates a new project and then stops. Haft starts projects too, but it also generates CRUD code, manages dependencies, runs diagnostics, and keeps generating code that matches your existing architecture."
+    },
+    {
+      "question": "Is Haft free and open source?",
+      "answer": "Yes. Haft is released under the MIT License, and the source code is available on GitHub. You can inspect, modify, and distribute it under the terms of that license."
+    },
+    {
+      "question": "Which Java versions can Haft generate projects for?",
+      "answer": "Haft can generate projects for Java 17, 21, and 25, and it uses Java 21 as the default. The generated project then runs on the Java version you choose, with Maven or Gradle as the build tool."
+    }
+  ]
+}

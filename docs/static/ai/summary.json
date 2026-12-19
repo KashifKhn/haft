@@ -1,0 +1,28 @@
+{
+  "name": "Haft",
+  "url": "https://haft.kashifkhan.dev/",
+  "description": "Haft is an open-source Spring Boot CLI for Java developers. Scaffold projects, generate CRUD resources, and manage dependencies from your terminal.",
+  "category": "Developer tools, Spring Boot, command-line interface",
+  "license": "MIT",
+  "repository": "https://github.com/KashifKhn/haft",
+  "documentation": "https://haft.kashifkhan.dev/docs/getting-started",
+  "install": "curl -fsSL https://raw.githubusercontent.com/KashifKhn/haft/main/install.sh | bash",
+  "features": [
+    "Interactive TUI wizard for creating Spring Boot projects",
+    "Offline project setup with bundled Spring Initializr metadata",
+    "CRUD resource generation that matches existing project architecture",
+    "Dependency search across more than 230 Spring dependency shortcuts",
+    "Commands for dependencies, templates, routes, Docker, diagnostics, and upgrades"
+  ],
+  "requirements": {
+    "generated_projects": "Java 17 or newer",
+    "supported_java_versions": ["17", "21", "25"],
+    "default_java_version": "21",
+    "build_tools": ["Maven", "Gradle", "Gradle Kotlin DSL"],
+    "platforms": ["Linux", "macOS", "Windows"]
+  },
+  "author": {
+    "name": "Kashif Khan",
+    "url": "https://github.com/KashifKhn"
+  }
+}

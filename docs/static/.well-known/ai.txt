@@ -1,0 +1,9 @@
+# Haft - The Spring Boot CLI for Java Developers
+Name: Haft
+Description: Haft is an open-source Spring Boot CLI for Java developers. Scaffold projects, generate CRUD resources, and manage dependencies from your terminal.
+URL: https://haft.kashifkhan.dev/
+Docs: https://haft.kashifkhan.dev/docs/getting-started
+Source: https://github.com/KashifKhn/haft
+License: https://github.com/KashifKhn/haft/blob/main/LICENSE
+Summary: https://haft.kashifkhan.dev/ai/summary.json
+FAQ: https://haft.kashifkhan.dev/ai/faq.json
