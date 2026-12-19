@@ -90,9 +90,9 @@ function HomepageHeader() {
         </Heading>
         <div className="hero__subtitle">The Spring Boot CLI that Spring forgot to build</div>
         <p style={{maxWidth: '760px', margin: '1.25rem auto 0', fontSize: '1.1rem', lineHeight: 1.6}}>
-          Haft is an open-source Spring Boot CLI that scaffolds projects, generates CRUD resources, and manages
-          dependencies from your terminal. It bundles Spring Initializr metadata, so the interactive wizard works
-          offline after installation.
+          Haft is an open-source Spring Boot CLI for Java developers that scaffolds projects, generates CRUD
+          resources, and manages dependencies from your terminal. It bundles Spring Initializr metadata, so the
+          interactive wizard works offline after installation, and it is free to use under the MIT License.
         </p>
 
         <div className={styles.buttons} style={{marginTop: '2rem'}}>
@@ -110,7 +110,7 @@ function HomepageHeader() {
         </div>
 
         <div style={{marginTop: '2.5rem'}}>
-          <p style={{marginBottom: '0.75rem', opacity: 0.9, fontSize: '0.9rem', color: '#f5f3ff'}}>Install with one command:</p>
+          <div style={{marginBottom: '0.75rem', opacity: 0.9, fontSize: '0.9rem', color: '#f5f3ff'}}>Install with one command:</div>
           <div style={{
             backgroundColor: 'rgba(0,0,0,0.4)',
             padding: '0.75rem 1.5rem',
@@ -129,10 +129,10 @@ function HomepageHeader() {
           </div>
         </div>
 
-        <p style={{margin: '1.5rem auto 0', fontSize: '0.9rem', opacity: 0.85}}>
+        <div style={{margin: '1.5rem auto 0', fontSize: '0.9rem', opacity: 0.85}}>
           By <Link to="/about" style={{color: '#f5f3ff', textDecoration: 'underline'}}>Kashif Khan</Link>
           {' · '}Last updated <time dateTime={LAST_UPDATED}>December 19, 2026</time>
-        </p>
+        </div>
       </div>
     </header>
   );
