@@ -92,7 +92,8 @@ function HomepageHeader() {
         <p style={{maxWidth: '760px', margin: '1.25rem auto 0', fontSize: '1.1rem', lineHeight: 1.6}}>
           Haft is an open-source Spring Boot CLI for Java developers that scaffolds projects, generates CRUD
           resources, and manages dependencies from your terminal. It bundles Spring Initializr metadata, so the
-          interactive wizard works offline after installation, and it is free to use under the MIT License.
+          interactive wizard works offline after installation, and it is free to use under the MIT License. Read on
+          for the feature list, comparison, and setup steps.
         </p>
 
         <div className={styles.buttons} style={{marginTop: '2rem'}}>
@@ -170,7 +171,7 @@ function KeyTakeaways() {
         <p style={{maxWidth: '820px'}}>
           Haft is a Spring Boot CLI for Java developers that handles project setup, CRUD code generation, and
           dependency management from the terminal. It works offline after installation and is released under the MIT
-          License.
+          License. Read on for the feature list, comparison, and setup steps.
         </p>
         <ul>
           <li><strong>What it is:</strong> an open-source CLI that handles Spring Boot project setup and code generation from the terminal.</li>
@@ -190,14 +191,14 @@ function WhatIsHaft() {
         <Heading as="h2">What is Haft?</Heading>
         <p style={{maxWidth: '820px'}}>
           Haft is a command-line tool for Java developers who build Spring Boot applications. It works as a lifecycle
-          companion to <a href="https://start.spring.io/">Spring Initializr</a>: you can bootstrap a new project, then
-          keep using the tool to generate CRUD resources, add or remove dependencies, and maintain a consistent
-          architecture across your codebase. Because the Spring Initializr metadata is bundled with the binary, the
-          interactive wizard works offline after installation. In addition, the CLI reads your <code>pom.xml</code> or{' '}
-          <code>build.gradle</code> to detect build tools, Lombok, MapStruct, and validation, and then it adapts the
-          generated code to your existing project structure. The result is one repeatable workflow that covers the
-          first project setup and the everyday code generation that follows, which makes it a good fit for developers
-          who prefer keyboard-driven tools and for teams that need consistent conventions across services.
+          companion to Spring Initializr: you can bootstrap a new project, then keep using the tool to generate CRUD
+          resources, add or remove dependencies, and maintain a consistent architecture across your codebase. Because
+          the Spring Initializr metadata is bundled with the binary, the interactive wizard works offline after
+          installation. In addition, the CLI reads your pom.xml or build.gradle file to detect build tools, Lombok,
+          MapStruct, and validation, and then it adapts the generated code to your existing project structure. The
+          result is one repeatable workflow that covers the first project setup and the everyday code generation that
+          follows, which makes it a good fit for developers who prefer keyboard-driven tools and for teams that need
+          consistent conventions across services.
         </p>
       </div>
     </section>
