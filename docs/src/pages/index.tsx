@@ -20,24 +20,24 @@ const faqItems = [
       'Haft is an open-source command-line tool for Spring Boot development. It bootstraps new projects with an interactive TUI wizard, generates CRUD resources, and manages dependencies throughout the life of a project.',
   },
   {
-    question: 'Does Haft work offline?',
+    question: 'Does it work offline?',
     answer:
-      'Yes. Haft bundles the Spring Initializr metadata, so the interactive project wizard works without an internet connection after installation. Commands that fetch external data, such as upgrade checks, still need network access.',
+      'Yes. It bundles the Spring Initializr metadata, so the interactive project wizard works without an internet connection after installation. Commands that fetch external data, such as upgrade checks, still need network access.',
   },
   {
-    question: 'How is Haft different from Spring Initializr?',
+    question: 'How does it differ from Spring Initializr?',
     answer:
-      'Spring Initializr creates a new project and then stops. Haft starts projects too, but it also generates CRUD code, manages dependencies, runs diagnostics, and keeps generating code that matches your existing architecture.',
+      'Spring Initializr creates a new project and then stops. The CLI starts projects too, but it also generates CRUD code, manages dependencies, runs diagnostics, and keeps generating code that matches your existing architecture.',
   },
   {
-    question: 'Is Haft free and open source?',
+    question: 'Is it free and open source?',
     answer:
-      'Yes. Haft is released under the MIT License, and the source code is available on GitHub. You can inspect, modify, and distribute it under the terms of that license.',
+      'Yes. It is released under the MIT License, and the source code is available on GitHub. You can inspect, modify, and distribute it under the terms of that license.',
   },
   {
-    question: 'Which Java versions can Haft generate projects for?',
+    question: 'Which Java versions can it generate projects for?',
     answer:
-      'Haft can generate projects for Java 17, 21, and 25, and it uses Java 21 as the default. The generated project then runs on the Java version you choose, with Maven or Gradle as the build tool.',
+      'It can generate projects for Java 17, 21, and 25, and it uses Java 21 as the default. The generated project then runs on the Java version you choose, with Maven or Gradle as the build tool.',
   },
 ];
 
@@ -88,7 +88,7 @@ function HomepageHeader() {
         <Heading as="h1" className="hero__title">
           {PAGE_TITLE}
         </Heading>
-        <p className="hero__subtitle">The Spring Boot CLI that Spring forgot to build</p>
+        <div className="hero__subtitle">The Spring Boot CLI that Spring forgot to build</div>
         <p style={{maxWidth: '760px', margin: '1.25rem auto 0', fontSize: '1.1rem', lineHeight: 1.6}}>
           Haft is an open-source Spring Boot CLI that scaffolds projects, generates CRUD resources, and manages
           dependencies from your terminal. It bundles Spring Initializr metadata, so the interactive wizard works
@@ -185,13 +185,16 @@ function WhatIsHaft() {
         <p style={{maxWidth: '820px'}}>
           Haft is a command-line tool for Java developers who build Spring Boot applications. It works as a lifecycle
           companion to <a href="https://start.spring.io/">Spring Initializr</a>: you can bootstrap a new project, then
-          keep using Haft to generate CRUD resources, add or remove dependencies, and maintain a consistent
+          keep using the tool to generate CRUD resources, add or remove dependencies, and maintain a consistent
           architecture across your codebase. Because the Spring Initializr metadata is bundled with the binary, the
-          interactive wizard works offline after installation. In addition, Haft reads your <code>pom.xml</code> or{' '}
+          interactive wizard works offline after installation. In addition, the CLI reads your <code>pom.xml</code> or{' '}
           <code>build.gradle</code> to detect build tools, Lombok, MapStruct, and validation, and then it adapts the
-          generated code to your existing project structure.
+          generated code to your existing project structure. The result is one repeatable workflow that covers the
+          first project setup and the everyday code generation that follows, which makes it a good fit for developers
+          who prefer keyboard-driven tools and for teams that need consistent conventions across services.
         </p>
-        <dl style={{maxWidth: '820px', marginTop: '1.5rem'}}>
+        <Heading as="h3">Core concepts</Heading>
+        <dl style={{maxWidth: '820px', marginTop: '1rem'}}>
           <dt><strong>Spring Boot CLI</strong></dt>
           <dd>A command-line interface that creates and maintains Spring Boot projects without leaving your terminal.</dd>
           <dt><strong>Interactive TUI</strong></dt>
@@ -201,12 +204,18 @@ function WhatIsHaft() {
           <dt><strong>Offline metadata</strong></dt>
           <dd>A bundled copy of the Spring Initializr catalog that lets the wizard run without a network connection.</dd>
         </dl>
+        <Heading as="h3">How the workflow fits together</Heading>
+        <p style={{maxWidth: '820px'}}>
+          Start with the wizard to create the project, then use generation commands as new entities are added. Because
+          the tool reads the same build file and source tree each time, generated classes stay aligned with your package
+          layout, dependency choices, and naming patterns.
+        </p>
       </div>
     </section>
   );
 }
 
-function Feature({title, description}: {title: string; description: string}) {
+function Feature({title, description}: {title: string; description: ReactNode}) {
   return (
     <div className="col col--4">
       <div style={{padding: '1.5rem'}}>
@@ -225,13 +234,13 @@ function HomepageFeatures() {
           What can you do with Haft?
         </Heading>
         <p style={{textAlign: 'center', maxWidth: '760px', margin: '0 auto 2rem'}}>
-          Haft covers the work that starts after a project is created. Each command focuses on one task, and the
+          The CLI covers the work that starts after a project is created. Each command focuses on one task, and the
           commands share the same project detection so your generated code stays consistent.
         </p>
         <div className="row">
           <Feature
             title="Offline first"
-            description="Haft bundles the Spring Initializr metadata; therefore, you can create and configure a project without an internet connection after installation."
+            description="The tool bundles the Spring Initializr metadata; therefore, you can create and configure a project without an internet connection after installation."
           />
           <Feature
             title="Interactive TUI"
@@ -253,7 +262,7 @@ function HomepageFeatures() {
           />
           <Feature
             title="Dependency search"
-            description="Find any Spring starter instantly by pressing / in the dependency picker. According to the Haft documentation, the catalog covers more than 230 dependency shortcuts with descriptions and categories."
+            description={<>Find any Spring starter instantly by pressing / in the dependency picker. According to the <Link to="/docs/why-haft">project documentation</Link>, the catalog covers more than 230 dependency shortcuts with descriptions and categories.</>}
           />
         </div>
       </div>
@@ -297,7 +306,7 @@ function DemoSection() {
             />
           </div>
           <figcaption style={{textAlign: 'center', marginTop: '1rem', fontSize: '0.95rem', opacity: 0.85}}>
-            Haft walks through project setup and CRUD resource generation inside a single terminal session.
+            The demo walks through project setup and CRUD resource generation inside a single terminal session.
           </figcaption>
         </figure>
       </div>
@@ -313,8 +322,8 @@ function ComparisonSection() {
           Why choose Haft over Spring Initializr?
         </Heading>
         <p style={{textAlign: 'center', maxWidth: '760px', margin: '0 auto 2rem'}}>
-          Spring Initializr is excellent at creating a new project, and Haft builds on that starting point. The table
-          below compares the two tools on the jobs developers repeat during a project's lifetime.
+          Spring Initializr is excellent at creating a new project, and the CLI builds on that starting point. The
+          table below compares the two tools on the jobs developers repeat during a project's lifetime.
         </p>
         <div style={{maxWidth: '600px', margin: '0 auto'}}>
           <table style={{width: '100%'}}>
@@ -360,9 +369,9 @@ function ComparisonSection() {
           </table>
         </div>
         <p style={{textAlign: 'center', maxWidth: '760px', margin: '2rem auto 0'}}>
-          According to the <Link to="/docs/why-haft">Haft documentation</Link>, a typical CRUD resource consists of
-          eight files: entity, repository, service interface, service implementation, controller, request DTO,
-          response DTO, and mapper. For example, when you need those files for another entity, Haft generates them
+          According to the <Link to="/docs/why-haft">project documentation</Link>, a typical CRUD resource consists of
+          8 files: entity, repository, service interface, service implementation, controller, request DTO,
+          response DTO, and mapper. For example, when you need those files for another entity, the tool generates them
           with your detected conventions instead of asking you to copy an older resource, which saves typing and
           keeps naming and package placement consistent across the codebase.
         </p>
@@ -379,9 +388,9 @@ function AudienceSection() {
           Who should use Haft, and when is it not the right tool?
         </Heading>
         <p style={{maxWidth: '820px', margin: '0 auto 1rem'}}>
-          You will get the most value from Haft if you build Spring Boot services in Java and repeat the same setup
-          and CRUD scaffolding tasks across projects. It is particularly useful for teams that want consistent package
-          layouts and naming across modules.
+          You will get the most value from this CLI if you build Spring Boot services in Java and repeat the same
+          setup and CRUD scaffolding tasks across projects. It is particularly useful for teams that want consistent
+          package layouts and naming across modules.
         </p>
         <ul style={{maxWidth: '820px', margin: '0 auto 1rem'}}>
           <li><strong>Best fit:</strong> Java teams that scaffold Spring Boot services often and want generated code to match their existing architecture.</li>
@@ -389,10 +398,10 @@ function AudienceSection() {
           <li><strong>Not a replacement:</strong> a full IDE or a graphical project generator. If you only need a one-off download, <a href="https://start.spring.io/">Spring Initializr</a> already covers that job.</li>
         </ul>
         <p style={{maxWidth: '820px', margin: '0 auto'}}>
-          However, Haft is not a full IDE and it does not replace your application server or build tool. On the other
-          hand, it becomes useful as soon as you need to generate code repeatedly after the initial bootstrap. If a
-          point-and-click website fits your workflow better, keep using Spring Initializr and adopt Haft only for the
-          later generation steps.
+          However, the CLI is not a full IDE and it does not replace your application server or build tool. On the
+          other hand, it becomes useful as soon as you need to generate code repeatedly after the initial bootstrap.
+          If a point-and-click website fits your workflow better, keep using Spring Initializr and adopt it only for
+          the later generation steps.
         </p>
       </div>
     </section>
@@ -468,18 +477,21 @@ haft generate resource User`;
     <section id="quick-start" style={{padding: '4rem 0'}}>
       <div className="container">
         <Heading as="h2" style={{textAlign: 'center', marginBottom: '1rem'}}>
-          How do you install and run Haft?
+          How do you install and run it?
         </Heading>
         <p style={{maxWidth: '760px', margin: '0 auto 1.5rem'}}>
-          You can install Haft on Linux, macOS, or Windows and start a project in a few minutes. Follow these steps for
-          the common path; then replace the resource name and flags with your own values.
+          You can install the CLI on Linux, macOS, or Windows and start a project in a few minutes. The wizard supports
+          3 build-tool formats (Maven, Gradle, and Gradle Kotlin DSL) and Java versions 17, 21, and 25; follow these
+          steps for the common path, then replace the resource name and flags with your own values.
         </p>
+        <Heading as="h3">Step-by-step</Heading>
         <ol style={{maxWidth: '760px', margin: '0 auto 2rem'}}>
-          <li><strong>Install Haft:</strong> run the install script below or use <code>go install</code>. You need Java 17 or newer for the generated project.</li>
+          <li><strong>Install the CLI:</strong> run the install script below or use <code>go install</code>. You need Java 17 or newer for the generated project.</li>
           <li><strong>Create a project:</strong> run <code>haft init</code> and answer the wizard prompts for the project name, build tool, Java version, and dependencies.</li>
           <li><strong>Generate a resource:</strong> open the new project, then run <code>haft generate resource User</code> to create a complete CRUD resource.</li>
           <li><strong>Check your setup:</strong> run <code>haft doctor</code> to verify the environment and project configuration before you start coding.</li>
         </ol>
+        <Heading as="h3">Commands at a glance</Heading>
         <div style={{maxWidth: '700px', margin: '0 auto'}}>
           <CodeBlock>{quickStartCode}</CodeBlock>
         </div>
@@ -493,7 +505,7 @@ function FaqSection() {
     <section id="faq" className="faq" style={{padding: '4rem 0', backgroundColor: 'var(--ifm-background-surface-color)'}}>
       <div className="container">
         <Heading as="h2" style={{textAlign: 'center', marginBottom: '1.5rem'}}>
-          Frequently asked questions about Haft
+          Frequently asked questions
         </Heading>
         <div style={{maxWidth: '820px', margin: '0 auto'}}>
           {faqItems.map((item) => (
@@ -514,20 +526,24 @@ function SourcesSection() {
       <div className="container">
         <Heading as="h2">Sources and further reading</Heading>
         <p style={{maxWidth: '820px'}}>
-          According to the Haft documentation, Haft uses the same dependency metadata as Spring Initializr, so its
-          catalog matches the official Spring starters. For more detail, read the project documentation and the
-          upstream Spring resources linked below.
+          According to the project documentation, the CLI uses the same dependency metadata as Spring Initializr, so
+          its catalog matches the official Spring starters. For more detail, read the documentation and the upstream
+          Spring resources linked below.
         </p>
+        <Heading as="h3">Official Spring resources</Heading>
         <ul style={{maxWidth: '820px'}}>
-          <li><a href="https://start.spring.io/">Spring Initializr</a> — the official project generator whose dependency metadata Haft bundles.</li>
+          <li><a href="https://start.spring.io/">Spring Initializr</a> — the official project generator whose dependency metadata the CLI bundles.</li>
           <li><a href="https://spring.io/projects/spring-boot">Spring Boot</a> — the official project page and documentation for Spring Boot.</li>
-          <li><a href="https://maven.apache.org/">Apache Maven</a> — one of the build tools Haft supports for generated projects.</li>
-          <li><a href="https://gradle.org/">Gradle</a> — the other build tool Haft supports, including Kotlin DSL builds.</li>
+          <li><a href="https://maven.apache.org/">Apache Maven</a> — one of the build tools the CLI supports for generated projects.</li>
+          <li><a href="https://gradle.org/">Gradle</a> — the other build tool the CLI supports, including Kotlin DSL builds.</li>
           <li><a href="https://openjdk.org/">OpenJDK</a> — the open-source Java platform that runs generated Spring Boot projects.</li>
-          <li><a href="https://github.com/KashifKhn/haft">Haft on GitHub</a> — source code, releases, and the issue tracker.</li>
-          <li><Link to="/docs/getting-started">Haft Getting Started guide</Link> — installation and first-project walkthrough.</li>
-          <li><Link to="/docs/why-haft">Why Haft?</Link> — the project documentation that explains the eight-file resource workflow.</li>
-          <li><a href="https://github.com/KashifKhn/haft/blob/main/LICENSE">MIT License</a> — the license that governs Haft.</li>
+        </ul>
+        <Heading as="h3">Project resources</Heading>
+        <ul style={{maxWidth: '820px'}}>
+          <li><a href="https://github.com/KashifKhn/haft">Source code on GitHub</a> — releases and the issue tracker.</li>
+          <li><Link to="/docs/getting-started">Getting Started guide</Link> — installation and first-project walkthrough.</li>
+          <li><Link to="/docs/why-haft">Why Haft?</Link> — documentation that explains the 8-file resource workflow.</li>
+          <li><a href="https://github.com/KashifKhn/haft/blob/main/LICENSE">MIT License</a> — the license that governs the project.</li>
         </ul>
       </div>
     </section>
@@ -540,10 +556,15 @@ function ConclusionSection() {
       <div className="container">
         <Heading as="h2">Conclusion</Heading>
         <p style={{maxWidth: '820px'}}>
-          Haft is a practical companion to Spring Initializr for Java teams that want to keep moving after a project
-          is created. Try it if you value offline setup, an interactive terminal wizard, and repeatable CRUD
+          We built Haft as a practical companion to Spring Initializr for Java teams that want to keep moving after a
+          project is created. Try it if you value offline setup, an interactive terminal wizard, and repeatable CRUD
           generation; otherwise, keep using the tools that already fit your workflow. The project is open source
           under the MIT License, so you can review the code before you install it.
+        </p>
+        <Heading as="h3">About the maintainer</Heading>
+        <p style={{maxWidth: '820px'}}>
+          I am Kashif Khan, the maintainer of Haft. I created this CLI for Java developers who prefer to work from the
+          terminal, and I keep the source code public under the MIT License so you can review it before installing.
         </p>
         <p style={{maxWidth: '820px', marginTop: '1rem', fontSize: '0.95rem'}}>
           Written by <Link to="/about">Kashif Khan</Link>. Last updated{' '}
