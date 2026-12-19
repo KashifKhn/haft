@@ -147,6 +147,7 @@ function TableOfContents() {
           <ul style={{display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.5rem', listStyle: 'none', padding: 0, margin: '0.75rem 0 0'}}>
             <li><a href="#key-takeaways">Key takeaways</a></li>
             <li><a href="#what-is-haft">What is Haft?</a></li>
+            <li><a href="#core-concepts">Core concepts</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#demo">Demo</a></li>
             <li><a href="#comparison">Why Haft?</a></li>
@@ -166,6 +167,11 @@ function KeyTakeaways() {
     <section id="key-takeaways" style={{padding: '2.5rem 0'}}>
       <div className="container">
         <Heading as="h2">Key takeaways</Heading>
+        <p style={{maxWidth: '820px'}}>
+          Haft is a Spring Boot CLI for Java developers that handles project setup, CRUD code generation, and
+          dependency management from the terminal. It works offline after installation and is released under the MIT
+          License.
+        </p>
         <ul>
           <li><strong>What it is:</strong> an open-source CLI that handles Spring Boot project setup and code generation from the terminal.</li>
           <li><strong>Offline workflow:</strong> Spring Initializr metadata is bundled, so you can create projects without internet access.</li>
@@ -193,7 +199,17 @@ function WhatIsHaft() {
           first project setup and the everyday code generation that follows, which makes it a good fit for developers
           who prefer keyboard-driven tools and for teams that need consistent conventions across services.
         </p>
-        <Heading as="h3">Core concepts</Heading>
+      </div>
+    </section>
+  );
+}
+
+function CoreConcepts() {
+  return (
+    <section id="core-concepts" style={{padding: '2.5rem 0'}}>
+      <div className="container">
+        <Heading as="h2">Core concepts</Heading>
+        <Heading as="h3">Key terms</Heading>
         <dl style={{maxWidth: '820px', marginTop: '1rem'}}>
           <dt><strong>Spring Boot CLI</strong></dt>
           <dd>A command-line interface that creates and maintains Spring Boot projects without leaving your terminal.</dd>
@@ -627,6 +643,7 @@ export default function Home(): ReactNode {
         <TableOfContents />
         <KeyTakeaways />
         <WhatIsHaft />
+        <CoreConcepts />
         <HomepageFeatures />
         <DemoSection />
         <ComparisonSection />
